@@ -194,7 +194,7 @@ function createRig(design) {
     const rect = (id, y0, y1) => `<clipPath id="${ID}-${id}"><rect x="-200" y="${y0}" width="700" height="${y1 - y0}"/></clipPath>`;
     return `<defs>${Object.entries(SHAPE).map(([k, d]) => clip(k, d)).join("")}
       ${rect("armU", -200, 273)}${rect("armD", 271, 600)}${rect("armUL", -200, 269)}${rect("armDL", 267, 600)}
-      ${rect("armLow", 226, 600)}${rect("hipU", -200, 283)}${rect("hipD", 281, 600)}${rect("kneeU", -200, 327)}${rect("kneeD", 324, 600)}</defs>`;
+      ${rect("armLow", 226, 600)}${rect("hipU", -200, 283)}${rect("hipD", 281, 600)}${rect("kneeU", -200, 327)}${rect("kneeD", 324, 600)}${rect("shinMid", 320, 352)}</defs>`;
   }
 
   // ================= WAJAH =================
@@ -781,10 +781,18 @@ function createRig(design) {
     // PANGKUAN di depan ujung baju (tampak depan/serong): dua paha memendek mengarah ke kamera dengan lutut membulat,
     // digambar SETELAH badan agar terbaca jelas "sedang duduk". Sarung/daster/rok: kain menutup pangkuan.
     const lapA = clamp01((SIT - 0.35) / 0.4), lapFill = B === "sarong" ? C.pants : design.top === "daster" ? C.shirt : B === "skirt" ? C.pants : lapCol;
-    const lapTop = SIT > 0.35 && !isBack ? `<g opacity="${lapA.toFixed(2)}">
-      <path fill="${lapFill}" ${LINE} d="M110,288 C108,300 110,312 118,318 C128,322 140,321 147,316 L150,312 L153,316 C160,321 172,322 182,318 C190,312 192,300 190,288 Z"/>
-      <path fill="none" stroke="${C.line}" stroke-width="2" stroke-linecap="round" opacity="0.55" d="M150,296 L150,311"/>
-      <path fill="#000" opacity="0.08" d="M112,308 C122,318 140,320 147,315 L150,311 L153,315 C160,320 178,318 188,308 C186,316 176,321 164,321 C158,320 154,318 150,314 C146,318 142,320 136,321 C124,321 114,316 112,308 Z"/></g>` : "";
+    // PANGKUAN saat duduk (tampak depan/serong): dua paha TERPISAH yang mengarah ke kamera, ujungnya LUTUT bulat kecil
+    // (celana/kulit). Sarung/rok/daster: SATU kain rata menutup pangkuan, jatuh ke bawah di antara lutut dengan lipatan
+    // lembut. (Desain lama: dua lengkung bulat bersambung + garis tengah -> terlihat seperti bokong.)
+    const CLOTH = B === "sarong" || B === "skirt" || design.top === "daster";
+    const lapTop = SIT > 0.35 && !isBack ? (CLOTH ? `<g opacity="${lapA.toFixed(2)}">
+      <path fill="${lapFill}" ${LINE} d="M108,286 L192,286 L196,314 C182,320 162,321 150,319 C138,321 118,320 104,314 Z"/>
+      <path fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="2" d="M128,292 L124,314 M150,293 L150,318 M172,292 L176,314"/>
+      <path fill="#000" opacity="0.1" d="M104,312 C118,318 138,320 150,318 C162,320 182,318 196,312 L196,316 C182,322 118,322 104,316 Z"/></g>`
+      : `<g opacity="${lapA.toFixed(2)}">
+      <path fill="${lapFill}" ${LINE} d="M111,288 L145,288 L144,312 C144,320 113,320 112,312 Z"/>
+      <path fill="${lapFill}" ${LINE} d="M155,288 L189,288 L188,312 C187,320 156,320 156,312 Z"/>
+      <ellipse cx="128" cy="313" rx="12" ry="4" fill="#000" opacity="0.08"/><ellipse cx="172" cy="313" rx="12" ry="4" fill="#000" opacity="0.08"/></g>`) : "";
     // DUDUK TAMPAK BELAKANG: paha mengarah menjauh & betis di kolong meja -> kaki tidak terlihat, hanya pinggul/rok
     // yang menempel di papan duduk (bangku digambar lokasi di depan pinggul).
     const legsBackSit = isBack && SIT > 0.5 ? `<g id="legs" transform="translate(0 ${sitDy.toFixed(2)})">
@@ -1098,7 +1106,13 @@ function createRig(design) {
       return `<g transform="translate(0 ${sitDy.toFixed(2)}) rotate(${(deg - 90 * SIT).toFixed(1)} 150 284)">
         <circle fill="${kneeCol}" ${LINE} cx="150" cy="326" r="${B === "pants" ? 14 : 10}"/>
         <g clip-path="url(#${ID}-kneeU)">${content}</g>
-        <g transform="rotate(${(90 * SIT).toFixed(1)} 150 326)"><g clip-path="url(#${ID}-kneeD)">${content}</g></g></g>`;
+        <g transform="rotate(${(90 * SIT).toFixed(1)} 150 326)">${(() => {
+          // kursi RENDAH: betis diperpanjang sampai telapak menapak lantai (paha mendatar, lutut setinggi kursi);
+          // kursi tinggi (bale): kaki menggantung seperti biasa
+          const ext = SIT > 0.5 ? 42 - sitDy : 0;
+          if (ext <= 2 || ext > 46) return `<g clip-path="url(#${ID}-kneeD)">${content}</g>`;
+          return `<g clip-path="url(#${ID}-kneeD)"><g clip-path="url(#${ID}-shinMid)">${content}</g><g transform="translate(0 ${ext.toFixed(1)})">${content}</g></g>`;
+        })()}</g></g>`;
     };
 
     const arm = (deg, far, elbow = 0, holdK = null) => {

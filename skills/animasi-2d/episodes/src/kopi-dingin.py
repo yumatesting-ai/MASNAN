@@ -39,7 +39,7 @@ CAST = ", ".join([
    (23.53, f"coffee_hold{{{C};expr=nervous;sweat=1}}"), (26.21, f"coffee_hold{{{C};expr=sheepish}}"), (27.87, f"coffee_panic{{{C}}}"),
    (29.3, f"coffee_hold{{{C};holdL=fan;armL=40;elbowL=60;expr=determined}}"), (30.18, f"fan_coffee1{{{C}}}"), (31.42, f"fan_coffee2{{{C}}}"),
    (32.55, f"fan_coffee3{{{C}}}"), (35.61, f"fan_coffee3{{{C};steam=0}}"), (41.6, f"walk{{holdR=coffee;armR=-24;elbowR=138;steam=0}}@1.35,7.9>1.3,5.85>kursi_plastik"),
-   (43.4, "sit_wait_coffee{steam=0}"), (48.17, "sit_drink{steam=0;expr=smile}"), (51.07, "sit_wait_coffee{steam=0;armL=-8;elbowL=30;headTilt=0;expr=smile;eyes=happy}")]),
+   (43.4, "sit_wait_coffee_side{face=l;steam=0}"), (48.17, "sit_sip_side{face=l;steam=0}"), (51.07, "sit_wait_coffee_side{face=l;steam=0;expr=smile;eyes=happy;mouth=smile}")]),
  seq("atin", f"{ATIN[0]},{ATIN[1]}", [(0, "idle_side{face=r;expr=smile}"), (2.55, "idle_side{face=r;armR=60;elbowR=20;holdR=coffee;expr=smile}"), (3.3, "idle_side{face=r;expr=smile}"),
    (15.75, "idle_side{face=r;expr=suspicious}"), (18.67, "idle_side{face=r;expr=surprised}"), (20.0, "idle_side{face=r;expr=shocked;eyes=wide}"), (22.68, f"idle{{expr=deadpan;{DIRTY}}}"),
    (34.0, f"idle{{expr=deadpan;{DIRTY};hairSway=-4}}"), (41.6, f"idle_three{{face=r;expr=deadpan;{DIRTY}}}"),
@@ -108,9 +108,9 @@ SHOTS = [
  (40.35, cam(-1.0, 1.4, 4.4, 950), cam(-1.3, 2.0, 4.0, 900)),              # Oyen terbang -> mendarat di atap
  (41.9, cam(1.7, 1.25, 3.9, 1050), cam(1.9, 1.15, 4.3, 1150)),             # duduk menunggu
  (45.35, cam(0.2, 1.6, 2.4, 850), cam(0.3, 1.6, 2.7, 880)),                # 1 JAM KEMUDIAN (semua tampak, Oyen tidur di atap)
- (46.5, cam(2.1, 0.78, 5.35, 1300, 0.4), cam(2.1, 0.78, 5.4, 1400, 0.4)),  # kopi dingin (tanpa asap)
+ (46.5, cam(1.85, 1.0, 4.9, 1250, 0.45), cam(1.85, 1.0, 5.0, 1350, 0.45)),  # kopi dingin (tanpa asap)
  (48.1, cam(2.15, 1.1, 4.75, 1350), cam(2.15, 1.1, 4.85, 1450)),           # senyum, minum, slurp
- (51.0, cam(1.2, 1.3, 3.3, 800), cam(1.2, 1.3, 3.5, 820)),                # "Bu Atin... minta yang panas"
+ (51.0, cam(1.3, 1.3, 3.0, 780), cam(1.3, 1.3, 3.2, 800)),                # "Bu Atin... minta yang panas"
  (53.2, cam(0.4, 1.2, 6.95, 1300), cam(0.4, 1.2, 7.1, 1450)),              # reaksi Bu Atin
 ]
 CUT = lambda t, c: dict(t=round(t, 2), ease="cut", **c)

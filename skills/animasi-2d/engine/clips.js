@@ -526,6 +526,13 @@
       ...life(t, per * 4), holdR: "coffee", armR: 48, elbowR: 78, steamT: t, steamBlow: sb * (0.6 + 0.4 * Math.abs(Math.sin(TAU * t / per))),
       holdL: "fan", armL: 62 + amp * Math.sin(TAU * t / per), elbowL: 50 - amp * 0.6 * Math.sin(TAU * t / per), holdTilt: 0, bodyX: (lv - 1) * 1.2 * Math.sin(TAU * t / per),
       expr: lv === 3 ? "effort" : "determined", mouth: lv === 3 ? "teeth" : "flat", sweat: lv > 1, lookX: 1, lookY: 0.5, pitch: 0.2, hairSway: lv * 1.5 * Math.sin(TAU * t / per), fx: t / 0.3 }) }])),
+    // duduk menunggu, TAMPAK SAMPING (paha mendatar ke depan, betis turun ke lantai -> jelas duduk di kursi), gelas di tangan
+    sit_wait_coffee_side: { duration: 3, view: "side", pose: (t) => ({ ...life(t, 3), sit: 1, holdR: "coffee", armR: 40, elbowR: 70, steamT: t,
+      armL: 20, elbowL: 60, expr: "deadpan", eyes: "half", mouth: "flat", headY: 2, blink: blinkAt(t, [1.2, 2.6]) }) },
+    // duduk menyeruput (samping): gelas naik ke mulut, kepala sedikit mendongak, mata terpejam nikmat
+    sit_sip_side: { duration: 2.4, view: "side", smooth: 0.02, pose: (t) => { const up = kf(t, [[0, 0], [0.5, 1, "io"], [1.8, 1], [2.4, 0.2, "io"]]);
+      return { ...life(t, 2.4), sit: 1, holdR: "coffee", armR: 40 + 40 * up, elbowR: 70, holdTilt: -25 * up, steamT: t, armL: 20, elbowL: 60,
+        pitch: -0.25 * up, eyes: up > 0.6 ? "closed" : "happy", mouth: up > 0.6 ? "o" : "smile", blush: 0.6 }; } },
     // duduk menunggu lama: bosan, kepala ditopang tangan, kopi di tangan (asap makin hilang -> pose.steam di-override)
     sit_wait_coffee: { duration: 3, view: "front", pose: (t) => ({ ...life(t, 3), sit: 1, holdR: "coffee", armR: -30, elbowR: 90, steamT: t,
       armL: 150, elbowL: 150, headTilt: 10, expr: "deadpan", eyes: "half", mouth: "flat", blink: blinkAt(t, [1.2, 2.6]) }) },
