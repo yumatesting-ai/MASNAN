@@ -70,7 +70,7 @@ function drawProp(w, kind, st, dent, e) {
   if (kind === "ball") return P.ball(w, st.x, st.z, { y: st.y, r: e.r || 0.11, spin: st.rot / 30, bias: e.bias ?? -0.2 });
   w.sprite(st.x, st.z, (sx, sy, p, fog, lc, sw) => {
     // skala per jenis agar ukuran SAMA dengan saat dipegang tokoh (sandal ±0,22 m, sapu ±0,75 m, ember ±0,3 m)
-    const s = p * ({ sandal: 0.0068, sapu: 0.0063, ember: 0.0088, mango: 0.008, book: 0.0064, fish: 0.0062, worm: 0.005, boot: 0.0072, can: 0.0065, branch: 0.0075 }[kind] || 0.01), L = `stroke="${lc}" stroke-width="${(sw * 0.7).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"`;
+    const s = p * ({ sandal: 0.0068, sapu: 0.0063, ember: 0.0088, mango: 0.008, book: 0.0064, fish: 0.0062, worm: 0.005, blob: 0.0075, peci: 0.0058, fan: 0.0062, boot: 0.0072, can: 0.0065, branch: 0.0075 }[kind] || 0.01), L = `stroke="${lc}" stroke-width="${(sw * 0.7).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"`;
     let g = "";
     if (kind === "sandal") g = `<path d="M-14,-4 Q-16,-12 -6,-13 L14,-11 Q20,-6 14,-1 L-8,1 Q-14,1 -14,-4 Z" fill="${fog(C("#7a4a2a"))}" ${L}/>
       <path d="M-4,-12 Q2,-20 8,-11" fill="none" stroke="${fog(C("#2f6b8f"))}" stroke-width="4" stroke-linecap="round"/>`;
@@ -114,6 +114,15 @@ function drawProp(w, kind, st, dent, e) {
           ${score ? `<text x="${e.scoreX ?? 20}" y="-2" font-size="13" font-family="DejaVu Sans" font-weight="700" text-anchor="middle" fill="#d8423a" transform="rotate(-10 20 -6)">${score}</text>` : ""}`;
       }
     }
+    else if (kind === "blob") { // gumpalan kopi melayang (slow-motion): bentuk bergoyang + tetesan kecil + kilau
+      const wob = Math.sin((st.t || 0) * 9);
+      g = `<path d="M-14,0 C-16,${-12 - 3 * wob} -4,-17 4,-15 C14,-14 ${18 + 2 * wob},-4 14,4 C10,${12 + 2 * wob} -6,12 -12,7 C-16,5 -14,2 -14,0 Z" fill="${fog(C("#6b3f22"))}" ${L}/>
+        <ellipse cx="-4" cy="-8" rx="5" ry="2.5" fill="#ffffff" opacity="0.5"/>
+        <circle cx="${22 + 3 * wob}" cy="-6" r="3.5" fill="${fog(C("#6b3f22"))}" ${L}/><circle cx="30" cy="2" r="2.4" fill="${fog(C("#6b3f22"))}" ${L}/><circle cx="20" cy="9" r="2" fill="${fog(C("#6b3f22"))}" ${L}/>`;
+    }
+    else if (kind === "peci") g = `<path d="M-20,0 L-18,-18 Q0,-24 18,-18 L20,0 Q0,4 -20,0 Z" fill="${fog("#2a2a2a")}" ${L}/><path d="M-18,-4 Q0,0 18,-4" stroke="#555" stroke-width="2" fill="none"/>`;
+    else if (kind === "fan") g = `<path d="M0,0 L0,-16" stroke="${lc}" stroke-width="5" stroke-linecap="round"/><path d="M0,0 L0,-16" stroke="${fog(C("#a9895a"))}" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-16,-16 L16,-16 Q20,-44 0,-49 Q-20,-44 -16,-16 Z" fill="${fog(C("#d9b56a"))}" ${L}/><path d="M-13,-24 L13,-24 M-14,-32 L14,-32 M-13,-40 L13,-40" stroke="${fog(C("#b08a45"))}" stroke-width="1.3"/>`;
     else if (kind === "worm") g = `<path d="M0,-14 C6,-10 -6,-6 0,-2 C6,2 -4,6 0,10" fill="none" stroke="${lc}" stroke-width="6" stroke-linecap="round"/>
         <path d="M0,-14 C6,-10 -6,-6 0,-2 C6,2 -4,6 0,10" fill="none" stroke="${fog(C("#e98aa0"))}" stroke-width="3.6" stroke-linecap="round"/><path d="M0,-20 L0,-14" stroke="${lc}" stroke-width="1.4"/>`;
     else if (kind === "fish") g = `<g transform="rotate(${Math.sin((e.t0 || 0) + st.x * 9) * 8})"><path d="M-16,0 C-10,-9 8,-9 14,0 C8,9 -10,9 -16,0 Z" fill="${fog(C(e.color || "#e0913a"))}" ${L}/>
@@ -264,6 +273,14 @@ function draw(w, list, t) {
         w.line3([tip, land], "#3a3a3a", null, { bias: -0.125, swk: 0.5, sag: 0.05 });
         floatAt(land[0], land[1]);
         if (cast) ring(land[0], Math.min(1, (t - cast[0] - cast[1]) / 0.7)); else w.line3([[land[0] - 0.08, WY + 0.002, bz], [land[0] + 0.08, WY + 0.002, bz]], "#d6eef7", null, { layer: "ground", bias: -0.19, swk: 0.8 });
+      }
+    } else if (e.type === "wind") { // garis angin bergerak melintas layar (dir -1 = ke kiri); kekuatan naik-turun
+      if (t < e.t0 || t > e.t1) continue;
+      const n = e.n || 14, dir = e.dir || -1, k = Math.min(1, (t - e.t0) / 0.4, (e.t1 - t) / 0.4);
+      for (let i = 0; i < n; i++) {
+        const ph = ((t * (1.4 + (i % 4) * 0.25) + i * 0.37) % 1), y = w.H * (0.18 + 0.62 * ((i * 0.618) % 1)), L = w.W * (0.12 + 0.1 * ((i * 0.31) % 1));
+        const x = dir < 0 ? w.W * (1.2 - 1.6 * ph) : w.W * (-0.2 + 1.6 * ph), curl = (i % 3 === 0) ? ` q${dir * -L * 0.25},${-L * 0.18} ${dir * -L * 0.1},${-L * 0.3}` : "";
+        w.add("ui", 0, `<path d="M${x},${y} l${-dir * L},0${curl}" stroke="#ffffff" stroke-width="${w.W * 0.006}" stroke-linecap="round" fill="none" opacity="${(0.75 * k).toFixed(2)}"/>`);
       }
     } else if (e.type === "ember") { // ember berisi air & ikan, dilihat sedikit dari atas: bukaan elips, ikan DI DALAM air
       // (terpotong bibir ember), dinding depan menutup bagian bawah; cipratan kecil saat ikan masuk. fills [[t, jumlah]]

@@ -391,7 +391,7 @@ function createRig(design) {
     // wajah kecipratan kopi: noda gelap + tetesan yang mengalir (p.dirty 0..1, p.fx menggerakkan tetesan)
     if (p.dirty > 0) {
       const k = Math.min(1, p.dirty), dy = (p.fx * 14) % 14;
-      out += `<g clip-path="url(#${ID}-${faceClip})" opacity="${(0.85 * k).toFixed(2)}" fill="#5c5c5c">
+      out += `<g clip-path="url(#${ID}-${faceClip})" opacity="${(0.8 * k).toFixed(2)}" fill="${require("./life.js").col("#5c5c5c") === "#5c5c5c" ? "#5c5c5c" : "#7a4a28"}">
         <path d="M96,120 C110,104 132,112 140,126 C146,140 128,146 116,140 C104,150 90,138 96,120 Z"/>
         <path d="M170,112 C186,104 204,116 200,132 C196,146 178,140 174,150 C164,146 160,124 170,112 Z"/>
         <path d="M128,176 C140,168 162,170 168,182 C172,196 150,200 140,196 C126,198 120,186 128,176 Z"/>
@@ -399,6 +399,22 @@ function createRig(design) {
         <path d="M112,140 L110,${160 + dy} C110,${166 + dy} 118,${166 + dy} 117,${160 + dy} L116,142 Z"/>
         <path d="M184,146 L183,${170 + dy * 0.7} C183,${176 + dy * 0.7} 190,${176 + dy * 0.7} 189,${170 + dy * 0.7} L188,148 Z"/>
         <path d="M146,196 L145,${212 + dy * 0.5} C145,${218 + dy * 0.5} 152,${218 + dy * 0.5} 151,${212 + dy * 0.5} L150,198 Z"/></g>`;
+    }
+    // PIPI MENGGEMBUNG (meniup / menahan napas): p.puff 0..1 -> pipi bulat menonjol keluar garis wajah
+    if (p.puff > 0.05 && L.cheeks && L.cheeks.length) {
+      const k = Math.min(1, p.puff);
+      for (const ch of L.cheeks) {
+        const sx = ch.x < 150 ? -1 : 1, cx = ch.x + sx * (4 + 7 * k), cy = ch.y + 7, rx = 9 + 8 * k, ry = 7 + 5 * k;
+        out += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${C.skin}"/>
+          <path fill="none" ${LINE} stroke-width="2.4" d="M${cx},${cy - ry} A${rx},${ry} 0 0 ${sx > 0 ? 1 : 0} ${cx},${cy + ry}"/>
+          <ellipse cx="${cx}" cy="${cy + 1}" rx="${rx * 0.6}" ry="${ry * 0.45}" fill="${C.blush || "#f3a3a3"}" opacity="${(0.55 * k).toFixed(2)}"/>`;
+      }
+    }
+    // KUMIS KOPI (wajah tersembur kopi): kumis cokelat melengkung di atas mulut
+    if (p.coffeeMus && L.mouth) {
+      const { x, y, s: ms } = L.mouth, w = 26 * ms, cy = y - 8 * ms, col = require("./life.js").col("#6b3f22");
+      out += `<path fill="${col}" ${LINE} stroke-width="2" d="M${x},${cy - 3} C${x - w * 0.4},${cy - 8} ${x - w},${cy - 6} ${x - w * 1.1},${cy + 4} C${x - w * 0.8},${cy} ${x - w * 0.4},${cy + 2} ${x},${cy + 3}
+        C${x + w * 0.4},${cy + 2} ${x + w * 0.8},${cy} ${x + w * 1.1},${cy + 4} C${x + w},${cy - 6} ${x + w * 0.4},${cy - 8} ${x},${cy - 3} Z"/>`;
     }
     if (p.sweat && L.sweat) {
       const { x, y } = L.sweat;
@@ -588,11 +604,30 @@ function createRig(design) {
     const C = PALETTE;
     const lift = Math.min(14, Math.abs(tilt) * 0.4); // gelas terangkat sedikit saat dimiringkan ke mulut
     const rot = `rotate(${(upright + tilt).toFixed(1)} ${hx} ${hy}) translate(0 ${-lift})`;
-    if (kind === "coffee") return `<g transform="${rot}">
+    if (kind === "coffee") { // gelas kopi; asap mengepul (pose.steam 0..1, default 1; pose.steamBlow = asap terdorong tiupan/kipas)
+      const st = pose && pose.steam !== undefined ? pose.steam : 1, ph = pose && pose.steamT || 0, bl = pose && pose.steamBlow || 0;
+      let steam = "";
+      if (st > 0.02) for (let k = 0; k < 3; k++) {
+        const x0 = hx - 5 + k * 5, rise = ((ph * 0.9 + k * 0.33) % 1), h = (14 + 10 * st) * (0.6 + rise * 0.6), sway = Math.sin(ph * 4 + k) * 3 - bl * 18 * rise;
+        const d = `M${x0},${hy - 25} q${4 + sway * 0.3},${-h * 0.35} ${sway * 0.5},${-h * 0.6} q${-4 + sway * 0.3},${-h * 0.25} ${sway},${-h}`, op = (st * (1 - rise * 0.6)).toFixed(2);
+        steam += `<path fill="none" stroke="#9a9a9a" stroke-width="${(4.6 * st).toFixed(1)}" stroke-linecap="round" opacity="${(op * 0.6).toFixed(2)}" d="${d}"/><path fill="none" stroke="#ffffff" stroke-width="${(2.6 * st).toFixed(1)}" stroke-linecap="round" opacity="${op}" d="${d}"/>`;
+      }
+      return `<g transform="${rot}">
         <path fill="#f4f4f4" ${LINE} stroke-width="2.4" d="M${hx - 10},${hy - 22} L${hx + 10},${hy - 22} L${hx + 8},${hy + 6} L${hx - 8},${hy + 6} Z"/>
-        <path fill="#4a4a4a" d="M${hx - 9},${hy - 14} L${hx + 9},${hy - 14} L${hx + 7.6},${hy + 4.5} L${hx - 7.6},${hy + 4.5} Z"/>
-        <path fill="none" stroke="#bdbdbd" stroke-width="2" stroke-linecap="round" d="M${hx - 3},${hy - 28} q3,-5 0,-10 M${hx + 4},${hy - 27} q3,-4 0,-8"/>
+        <path fill="${require("./life.js").col("#4a4a4a") === "#4a4a4a" ? "#4a4a4a" : "#5a3420"}" d="M${hx - 9},${hy - 14} L${hx + 9},${hy - 14} L${hx + 7.6},${hy + 4.5} L${hx - 7.6},${hy + 4.5} Z"/>
+        ${steam}
         <ellipse fill="${C.skin}" ${LINE} stroke-width="2.4" cx="${hx - 9}" cy="${hy - 4}" rx="5.5" ry="7"/></g>`;
+    }
+    if (kind === "fan") { // kipas anyaman bambu (tangkai + daun kipas berpola anyaman)
+      const col = require("./life.js").col;
+      return `<g transform="${rot}">
+        <path fill="none" stroke="${C.line}" stroke-width="5" stroke-linecap="round" d="M${hx},${hy + 4} L${hx},${hy - 22}"/>
+        <path fill="none" stroke="${col("#a9895a")}" stroke-width="2.6" stroke-linecap="round" d="M${hx},${hy + 4} L${hx},${hy - 22}"/>
+        <path fill="${col("#d9b56a")}" ${LINE} stroke-width="2.2" d="M${hx - 20},${hy - 22} L${hx + 20},${hy - 22} Q${hx + 24},${hy - 56} ${hx},${hy - 62} Q${hx - 24},${hy - 56} ${hx - 20},${hy - 22} Z"/>
+        <path fill="none" stroke="${col("#b08a45")}" stroke-width="1.4" d="M${hx - 16},${hy - 30} L${hx + 16},${hy - 30} M${hx - 18},${hy - 38} L${hx + 18},${hy - 38} M${hx - 17},${hy - 46} L${hx + 17},${hy - 46} M${hx - 10},${hy - 22} L${hx - 12},${hy - 58} M${hx},${hy - 22} L${hx},${hy - 61} M${hx + 10},${hy - 22} L${hx + 12},${hy - 58}"/>
+        <path fill="${col("#c0392b")}" d="M${hx - 20},${hy - 22} L${hx + 20},${hy - 22} L${hx + 19},${hy - 26} L${hx - 19},${hy - 26} Z"/>
+        <ellipse fill="${C.skin}" ${LINE} stroke-width="2.4" cx="${hx}" cy="${hy - 2}" rx="5.5" ry="7"/></g>`;
+    }
     if (kind === "thumb") return `<g transform="rotate(${(upright).toFixed(1)} ${hx} ${hy})">
         <rect fill="${C.skin}" ${LINE} stroke-width="2.4" x="${hx - 9}" y="${hy - 12}" width="18" height="15" rx="6"/>
         <path fill="${C.skin}" ${LINE} stroke-width="2.4" d="M${hx - 4},${hy - 11} L${hx - 5},${hy - 27} Q${hx},${hy - 32} ${hx + 4},${hy - 27} L${hx + 3},${hy - 11} Z"/>
@@ -954,7 +989,7 @@ function createRig(design) {
         ${shade("face", C.skinShade, "M80,150 C110,176 190,176 220,150 L220,210 L80,210 Z")}${outline(SHAPE.face)}
         <path fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.9" d="M120,100 C134,90 166,90 180,100"/>` : "";
       head = { before: `<g transform="${headT}">${ears}${bald}</g>`,
-        after: `<g id="head" transform="${headT}">${acc("back", view)}${angerMark(L, p)}${AHOGE(p)}</g>` };
+        after: `<g id="head" transform="${headT}">${p.noAcc ? "" : acc("back", view)}${angerMark(L, p)}${AHOGE(p)}</g>` };
     } else {
       const ears = design.ears.front || [];
       const earR = ears.includes("r") ? (isThree ? earSvg(205, 162) : earSvg(214, 162)) : "";
@@ -982,7 +1017,7 @@ function createRig(design) {
           </g>
           ${outline(SHAPE.hairFront)}
           ${strokeLines(H.frontStrands, C.hairShade, 2, "hairFront")}
-          ${acc("front", view)}
+          ${p.noAcc ? "" : acc("front", view)}
         </g>
         ${angerMark(L, p)}
         <g transform="translate(0 ${(p.pitch < 0 ? p.pitch * 11 : p.pitch * 2).toFixed(2)})">${AHOGE(p)}</g>
@@ -1138,7 +1173,7 @@ function createRig(design) {
         ${strokeLines(H.sideStrands, C.hairShade, 2, "hairFrontSide")}
         ${design.ears.side ? `<circle fill="${C.skin}" ${LINE} cx="142" cy="160" r="10"/>
           <path fill="none" stroke="${C.line}" stroke-width="2" stroke-linecap="round" d="M144,155 Q139,160 144,165"/>` : ""}
-        ${acc("side", "side")}
+        ${p.noAcc ? "" : acc("side", "side")}
         ${angerMark(L, p)}
         ${AHOGE(p)}
       </g>`;

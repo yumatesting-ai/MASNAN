@@ -1,0 +1,1387 @@
+{
+ "title": "Kopi Kepanasan",
+ "format": "portrait",
+ "hd": true,
+ "captionStyle": "shorts",
+ "captionCaps": true,
+ "keywords": [
+  "KOPI",
+  "PANAS",
+  "FUH",
+  "FUUUH",
+  "FUUUUUH",
+  "MUNCRAT",
+  "BYUR",
+  "COKELAT",
+  "KUMISNYA",
+  "KIPAS",
+  "WUUUSH",
+  "PECI",
+  "SANDAL",
+  "OYEN",
+  "DINGIN",
+  "SLURP"
+ ],
+ "music": {
+  "style": "kocak",
+  "tense_until": 0,
+  "bpm": 112
+ },
+ "sfx": [
+  {
+   "t": 2.6,
+   "type": "pop"
+  },
+  {
+   "t": 8.95,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.13,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.67,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.68,
+   "type": "thud"
+  },
+  {
+   "t": 26.3,
+   "type": "pop"
+  },
+  {
+   "t": 26.6,
+   "type": "pop"
+  },
+  {
+   "t": 34.0,
+   "type": "rustle"
+  },
+  {
+   "t": 37.15,
+   "type": "pop"
+  },
+  {
+   "t": 39.1,
+   "type": "pop"
+  },
+  {
+   "t": 40.45,
+   "type": "boing"
+  },
+  {
+   "t": 45.4,
+   "type": "dundun"
+  },
+  {
+   "t": 50.1,
+   "type": "pop"
+  },
+  {
+   "t": 53.3,
+   "type": "wahwah"
+  }
+ ],
+ "scenes": [
+  {
+   "judul": "Warung: kopi kepanasan",
+   "loc": "warung",
+   "extras": "off",
+   "locopts": {
+    "noCat": true
+   },
+   "seconds": 54.28,
+   "cast": "hasan:order@pesan/2.55+receive/1.45+coffee_hold{face=l}/1.61+coffee_hot{face=l}/1.38+coffee_hold{face=l;expr=determined}/1.41+blow_soft{face=l}/1.51+coffee_hold{face=l;expr=deadpan}/1.28+coffee_hold{face=l;expr=determined}/1.21+blow_hard{face=l}/1.93+coffee_hold{face=l;expr=badmood}/1.42+inhale{face=l}/2.8+blow_huge{face=l}/1.45+coffee_hold{face=l;expr=shocked}/3.53+coffee_hold{face=l;expr=nervous;sweat=1}/2.68+coffee_hold{face=l;expr=sheepish}/1.66+coffee_panic{face=l}/1.43+coffee_hold{face=l;holdL=fan;armL=40;elbowL=60;expr=determined}/0.88+fan_coffee1{face=l}/1.24+fan_coffee2{face=l}/1.13+fan_coffee3{face=l}/3.06+fan_coffee3{face=l;steam=0}/5.99+walk{holdR=coffee;armR=-24;elbowR=138;steam=0}@1.3,7.95>1.3,6.6>kursi_plastik/1.8+sit_wait_coffee{steam=0}/4.77+sit_drink{steam=0;expr=smile}/2.9+sit_wait_coffee{steam=0;armL=-8;elbowL=30;headTilt=0;expr=smile;eyes=happy}/3.21, atin:nod@balik_etalase/2.55+give/1.45+idle_three{face=r}/11.75+idle_three{face=r;expr=suspicious}/2.92+idle_three{face=r;expr=surprised}/1.33+idle{expr=shocked;eyes=wide}/2.68+idle{expr=deadpan;dirty=1;coffeeMus=1}/11.32+idle{expr=deadpan;dirty=1;coffeeMus=1;hairSway=-4}/7.6+idle_three{face=r;expr=deadpan;dirty=1;coffeeMus=1}/11.65+idle_three{face=r;expr=badmood;dirty=1;coffeeMus=1;anger=1}/1.03, rt:sit_read@duduk_meja/37.12+sit{expr=shocked;noAcc=1;hold=null}/1.78+sit{expr=deadpan;noAcc=1;gloom=1}/6.48+sit_read{expr=deadpan}/8.9, bima:idle_three{face=r}@-1.0,6.4/18.67+idle_three{face=r;expr=surprised}/4.01+laugh/1.32+idle_three{face=r;expr=smile}/10.0+idle_three{face=r;expr=surprised;hairSway=-4}/5.09+idle{expr=shocked;barefoot=r}/1.51+idle_three{face=r;expr=deadpan;barefoot=r}/4.78+idle_three{face=r;expr=smile}/5.69+idle_three{face=r;expr=deadpan}/3.21",
+   "camkeys": [
+    {
+     "t": 0.0,
+     "x": 0.6,
+     "y": 1.9,
+     "z": 1.4,
+     "f": 760,
+     "horizon": 0.38
+    },
+    {
+     "t": 2.49,
+     "ease": "cut",
+     "x": 0.75,
+     "y": 1.45,
+     "z": 3.2,
+     "f": 860,
+     "horizon": 0.47
+    },
+    {
+     "t": 2.5,
+     "x": 1.0,
+     "y": 1.35,
+     "z": 5.4,
+     "f": 1050,
+     "horizon": 0.47
+    },
+    {
+     "t": 3.99,
+     "ease": "cut",
+     "x": 1.0,
+     "y": 1.35,
+     "z": 5.6,
+     "f": 1100,
+     "horizon": 0.47
+    },
+    {
+     "t": 4.0,
+     "x": 1.22,
+     "y": 0.92,
+     "z": 7.05,
+     "f": 1350,
+     "horizon": 0.4
+    },
+    {
+     "t": 5.54,
+     "ease": "cut",
+     "x": 1.22,
+     "y": 0.92,
+     "z": 7.1,
+     "f": 1450,
+     "horizon": 0.4
+    },
+    {
+     "t": 5.55,
+     "x": 1.15,
+     "y": 1.35,
+     "z": 6.1,
+     "f": 1400,
+     "horizon": 0.47
+    },
+    {
+     "t": 6.94,
+     "ease": "cut",
+     "x": 1.15,
+     "y": 1.35,
+     "z": 6.25,
+     "f": 1500,
+     "horizon": 0.47
+    },
+    {
+     "t": 6.95,
+     "x": 1.2,
+     "y": 1.3,
+     "z": 5.9,
+     "f": 1250,
+     "horizon": 0.47
+    },
+    {
+     "t": 11.14,
+     "ease": "cut",
+     "x": 1.2,
+     "y": 1.3,
+     "z": 6.05,
+     "f": 1350,
+     "horizon": 0.47
+    },
+    {
+     "t": 11.15,
+     "x": 1.2,
+     "y": 1.3,
+     "z": 6.15,
+     "f": 1450,
+     "horizon": 0.47
+    },
+    {
+     "t": 15.69,
+     "ease": "cut",
+     "x": 1.2,
+     "y": 1.3,
+     "z": 6.3,
+     "f": 1600,
+     "horizon": 0.47
+    },
+    {
+     "t": 15.7,
+     "x": 1.3,
+     "y": 0.85,
+     "z": 6.4,
+     "f": 1250,
+     "horizon": 0.66
+    },
+    {
+     "t": 18.59,
+     "ease": "cut",
+     "x": 1.3,
+     "y": 0.85,
+     "z": 6.6,
+     "f": 1500,
+     "horizon": 0.66
+    },
+    {
+     "t": 18.6,
+     "x": 1.1,
+     "y": 1.3,
+     "z": 6.4,
+     "f": 1100,
+     "horizon": 0.47
+    },
+    {
+     "t": 19.99,
+     "ease": "cut",
+     "x": 1.1,
+     "y": 1.3,
+     "z": 6.45,
+     "f": 1150,
+     "horizon": 0.47
+    },
+    {
+     "t": 20.0,
+     "x": 1.05,
+     "y": 1.32,
+     "z": 6.6,
+     "f": 1250,
+     "horizon": 0.47
+    },
+    {
+     "t": 22.64,
+     "ease": "cut",
+     "x": 0.9,
+     "y": 1.38,
+     "z": 6.85,
+     "f": 1400,
+     "horizon": 0.47
+    },
+    {
+     "t": 22.65,
+     "x": 0.8,
+     "y": 1.45,
+     "z": 7.95,
+     "f": 1500,
+     "horizon": 0.47
+    },
+    {
+     "t": 23.49,
+     "ease": "cut",
+     "x": 0.8,
+     "y": 1.45,
+     "z": 8.0,
+     "f": 1550,
+     "horizon": 0.47
+    },
+    {
+     "t": 23.5,
+     "x": 0.8,
+     "y": 1.42,
+     "z": 7.75,
+     "f": 1300,
+     "horizon": 0.47
+    },
+    {
+     "t": 26.14,
+     "ease": "cut",
+     "x": 0.8,
+     "y": 1.42,
+     "z": 7.95,
+     "f": 1400,
+     "horizon": 0.47
+    },
+    {
+     "t": 26.15,
+     "x": 1.05,
+     "y": 1.42,
+     "z": 6.9,
+     "f": 1350,
+     "horizon": 0.47
+    },
+    {
+     "t": 27.79,
+     "ease": "cut",
+     "x": 1.05,
+     "y": 1.42,
+     "z": 6.95,
+     "f": 1400,
+     "horizon": 0.47
+    },
+    {
+     "t": 27.8,
+     "x": 1.15,
+     "y": 1.3,
+     "z": 5.7,
+     "f": 1100,
+     "horizon": 0.47
+    },
+    {
+     "t": 30.14,
+     "ease": "cut",
+     "x": 1.1,
+     "y": 1.3,
+     "z": 5.85,
+     "f": 1150,
+     "horizon": 0.47
+    },
+    {
+     "t": 30.15,
+     "x": 1.2,
+     "y": 1.25,
+     "z": 5.6,
+     "f": 1100,
+     "horizon": 0.47
+    },
+    {
+     "t": 31.39,
+     "ease": "cut",
+     "x": 1.2,
+     "y": 1.25,
+     "z": 5.7,
+     "f": 1150,
+     "horizon": 0.47
+    },
+    {
+     "t": 31.4,
+     "x": 1.25,
+     "y": 1.25,
+     "z": 6.0,
+     "f": 1350,
+     "horizon": 0.47
+    },
+    {
+     "t": 32.49,
+     "ease": "cut",
+     "x": 1.25,
+     "y": 1.25,
+     "z": 6.1,
+     "f": 1400,
+     "horizon": 0.47
+    },
+    {
+     "t": 32.5,
+     "x": 1.3,
+     "y": 1.2,
+     "z": 6.35,
+     "f": 1650,
+     "horizon": 0.47
+    },
+    {
+     "t": 33.94,
+     "ease": "cut",
+     "x": 1.3,
+     "y": 1.2,
+     "z": 6.45,
+     "f": 1800,
+     "horizon": 0.47
+    },
+    {
+     "t": 33.95,
+     "x": -0.2,
+     "y": 1.4,
+     "z": 3.0,
+     "f": 800,
+     "horizon": 0.47
+    },
+    {
+     "t": 35.54,
+     "ease": "cut",
+     "x": -0.2,
+     "y": 1.4,
+     "z": 3.2,
+     "f": 820,
+     "horizon": 0.47
+    },
+    {
+     "t": 35.55,
+     "x": 1.22,
+     "y": 0.92,
+     "z": 7.05,
+     "f": 1350,
+     "horizon": 0.4
+    },
+    {
+     "t": 37.04,
+     "ease": "cut",
+     "x": 1.22,
+     "y": 0.92,
+     "z": 7.1,
+     "f": 1450,
+     "horizon": 0.4
+    },
+    {
+     "t": 37.05,
+     "x": -2.7,
+     "y": 1.4,
+     "z": 4.9,
+     "f": 1000,
+     "horizon": 0.47
+    },
+    {
+     "t": 38.99,
+     "ease": "cut",
+     "x": -3.9,
+     "y": 2.0,
+     "z": 4.5,
+     "f": 900,
+     "horizon": 0.47
+    },
+    {
+     "t": 39.0,
+     "x": -1.2,
+     "y": 0.95,
+     "z": 4.3,
+     "f": 950,
+     "horizon": 0.47
+    },
+    {
+     "t": 40.34,
+     "ease": "cut",
+     "x": -2.4,
+     "y": 1.5,
+     "z": 4.0,
+     "f": 850,
+     "horizon": 0.47
+    },
+    {
+     "t": 40.35,
+     "x": -1.4,
+     "y": 1.2,
+     "z": 4.4,
+     "f": 900,
+     "horizon": 0.47
+    },
+    {
+     "t": 41.89,
+     "ease": "cut",
+     "x": -3.4,
+     "y": 2.1,
+     "z": 3.8,
+     "f": 820,
+     "horizon": 0.47
+    },
+    {
+     "t": 41.9,
+     "x": 1.7,
+     "y": 1.25,
+     "z": 3.9,
+     "f": 1050,
+     "horizon": 0.47
+    },
+    {
+     "t": 45.34,
+     "ease": "cut",
+     "x": 1.9,
+     "y": 1.15,
+     "z": 4.3,
+     "f": 1150,
+     "horizon": 0.47
+    },
+    {
+     "t": 45.35,
+     "x": 0.6,
+     "y": 1.4,
+     "z": 2.6,
+     "f": 900,
+     "horizon": 0.47
+    },
+    {
+     "t": 46.49,
+     "ease": "cut",
+     "x": 0.7,
+     "y": 1.4,
+     "z": 2.9,
+     "f": 930,
+     "horizon": 0.47
+    },
+    {
+     "t": 46.5,
+     "x": 2.1,
+     "y": 0.78,
+     "z": 5.55,
+     "f": 1300,
+     "horizon": 0.4
+    },
+    {
+     "t": 48.09,
+     "ease": "cut",
+     "x": 2.1,
+     "y": 0.78,
+     "z": 5.6,
+     "f": 1400,
+     "horizon": 0.4
+    },
+    {
+     "t": 48.1,
+     "x": 2.15,
+     "y": 1.15,
+     "z": 4.9,
+     "f": 1350,
+     "horizon": 0.47
+    },
+    {
+     "t": 50.99,
+     "ease": "cut",
+     "x": 2.15,
+     "y": 1.15,
+     "z": 5.0,
+     "f": 1450,
+     "horizon": 0.47
+    },
+    {
+     "t": 51.0,
+     "x": 1.5,
+     "y": 1.3,
+     "z": 4.3,
+     "f": 950,
+     "horizon": 0.47
+    },
+    {
+     "t": 53.19,
+     "ease": "cut",
+     "x": 1.5,
+     "y": 1.3,
+     "z": 4.45,
+     "f": 980,
+     "horizon": 0.47
+    },
+    {
+     "t": 53.2,
+     "x": 0.8,
+     "y": 1.42,
+     "z": 7.75,
+     "f": 1350,
+     "horizon": 0.47
+    },
+    {
+     "t": 54.28,
+     "x": 0.8,
+     "y": 1.42,
+     "z": 7.9,
+     "f": 1500,
+     "horizon": 0.47
+    }
+   ],
+   "fx": [
+    {
+     "type": "prop",
+     "kind": "fan",
+     "hold": "start",
+     "keys": [
+      [
+       0,
+       1.05,
+       0.96,
+       8.3,
+       80
+      ],
+      [
+       29.25,
+       1.05,
+       0.96,
+       8.3,
+       80
+      ],
+      [
+       29.3,
+       1.05,
+       0.96,
+       8.3,
+       80,
+       0,
+       "hide"
+      ]
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "blob",
+     "hold": "none",
+     "keys": [
+      [
+       18.75,
+       1.48,
+       1.08,
+       7.9,
+       0,
+       0,
+       "hide"
+      ],
+      [
+       18.8,
+       1.48,
+       1.08,
+       7.9,
+       0
+      ],
+      [
+       20.02,
+       1.3599999999999999,
+       1.2000000000000002,
+       8.05,
+       -20,
+       0.04
+      ],
+      [
+       22.65,
+       0.8400000000000001,
+       1.48,
+       9.049999999999999,
+       -40,
+       0.08
+      ],
+      [
+       22.7,
+       0.78,
+       1.48,
+       9.1,
+       0,
+       0,
+       "hide"
+      ]
+     ]
+    },
+    {
+     "type": "splash",
+     "t": 22.68,
+     "x": 0.78,
+     "y": 1.48,
+     "z": 9.0,
+     "n": 26,
+     "size": 1.0,
+     "color": "#6b3f22"
+    },
+    {
+     "type": "text",
+     "t": 8.95,
+     "dur": 0.7,
+     "text": "fuh~",
+     "size": 0.06,
+     "rot": -6,
+     "sx": 0.62,
+     "sy": 0.36
+    },
+    {
+     "type": "text",
+     "t": 13.13,
+     "dur": 0.8,
+     "text": "FUUUH!",
+     "size": 0.08,
+     "rot": -6,
+     "sx": 0.62,
+     "sy": 0.34
+    },
+    {
+     "type": "text",
+     "t": 18.67,
+     "dur": 1.2,
+     "text": "FUUUUUH!!",
+     "size": 0.13,
+     "rot": -6,
+     "sy": 0.24
+    },
+    {
+     "type": "shake",
+     "t": 18.67,
+     "dur": 0.6,
+     "amp": 0.04
+    },
+    {
+     "type": "text",
+     "t": 20.1,
+     "dur": 2.4,
+     "text": "SLOW MOTION...",
+     "size": 0.05,
+     "rot": 0,
+     "sx": 0.5,
+     "sy": 0.15
+    },
+    {
+     "type": "text",
+     "t": 22.68,
+     "dur": 1.0,
+     "text": "BYUR!",
+     "size": 0.14,
+     "rot": -6,
+     "sy": 0.26
+    },
+    {
+     "type": "shake",
+     "t": 22.68,
+     "dur": 0.5,
+     "amp": 0.05
+    },
+    {
+     "type": "burst",
+     "t": 22.68,
+     "sx": 0.5,
+     "sy": 0.42
+    },
+    {
+     "type": "text",
+     "t": 26.3,
+     "dur": 1.4,
+     "text": "KUMIS x2!",
+     "size": 0.09,
+     "rot": -6,
+     "sy": 0.22
+    },
+    {
+     "type": "text",
+     "t": 30.2,
+     "dur": 1.0,
+     "text": "kipas pelan",
+     "size": 0.05,
+     "rot": -6,
+     "sx": 0.3,
+     "sy": 0.3
+    },
+    {
+     "type": "text",
+     "t": 31.45,
+     "dur": 1.0,
+     "text": "kipas kencang!",
+     "size": 0.065,
+     "rot": -6,
+     "sx": 0.35,
+     "sy": 0.28
+    },
+    {
+     "type": "text",
+     "t": 32.6,
+     "dur": 1.3,
+     "text": "PALING KENCANG!!",
+     "size": 0.08,
+     "rot": -6,
+     "sy": 0.24
+    },
+    {
+     "type": "wind",
+     "t0": 33.9,
+     "t1": 41.7,
+     "dir": -1,
+     "n": 18
+    },
+    {
+     "type": "text",
+     "t": 34.0,
+     "dur": 1.4,
+     "text": "WUUUSH!",
+     "size": 0.13,
+     "rot": -6,
+     "sy": 0.22
+    },
+    {
+     "type": "shake",
+     "t": 34.0,
+     "dur": 1.2,
+     "amp": 0.02
+    },
+    {
+     "type": "prop",
+     "kind": "peci",
+     "hold": "none",
+     "keys": [
+      [
+       37.1,
+       -2.85,
+       1.38,
+       7.44,
+       0,
+       0,
+       "hide"
+      ],
+      [
+       37.15,
+       -2.85,
+       1.38,
+       7.44,
+       0
+      ],
+      [
+       38.2,
+       -3.75,
+       1.9,
+       7.16,
+       -300,
+       0.3
+      ],
+      [
+       39.0,
+       -4.85,
+       2.4,
+       6.96,
+       -620,
+       0.2
+      ]
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "sandal",
+     "hold": "none",
+     "keys": [
+      [
+       39.05,
+       -0.95,
+       0.04,
+       6.4,
+       0,
+       0,
+       "hide"
+      ],
+      [
+       39.1,
+       -0.95,
+       0.04,
+       6.4,
+       0
+      ],
+      [
+       39.8,
+       -1.8,
+       1.0,
+       6.1000000000000005,
+       -400,
+       0.4
+      ],
+      [
+       40.4,
+       -2.9,
+       1.6,
+       5.9,
+       -800,
+       0.2
+      ]
+     ]
+    },
+    {
+     "type": "prop",
+     "kind": "cat",
+     "hold": "end",
+     "color": "#e59a4c",
+     "stripe": "#b8692c",
+     "keys": [
+      [
+       0,
+       -0.9,
+       0.48,
+       7.36,
+       0,
+       0,
+       "sit"
+      ],
+      [
+       40.4,
+       -0.9,
+       0.48,
+       7.36,
+       0,
+       0,
+       "sit"
+      ],
+      [
+       41.0,
+       -1.8,
+       1.4,
+       7.16,
+       0,
+       0.5,
+       "leap",
+       false
+      ],
+      [
+       41.8,
+       -3.3,
+       2.3,
+       6.96,
+       0,
+       0.3,
+       "leap",
+       false
+      ],
+      [
+       45.3,
+       -5.1000000000000005,
+       3.0,
+       6.96,
+       0,
+       0,
+       "hide"
+      ],
+      [
+       45.38,
+       -0.9,
+       0.48,
+       7.36,
+       0,
+       0,
+       "sleep"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "t": 37.15,
+     "dur": 0.9,
+     "text": "PECI!",
+     "size": 0.07,
+     "rot": -6,
+     "sx": 0.3,
+     "sy": 0.3
+    },
+    {
+     "type": "text",
+     "t": 39.1,
+     "dur": 0.9,
+     "text": "SANDAL!",
+     "size": 0.07,
+     "rot": -6,
+     "sx": 0.3,
+     "sy": 0.3
+    },
+    {
+     "type": "text",
+     "t": 40.45,
+     "dur": 1.1,
+     "text": "MEOOONG!",
+     "size": 0.08,
+     "rot": -6,
+     "sx": 0.32,
+     "sy": 0.28
+    },
+    {
+     "type": "text",
+     "t": 45.4,
+     "dur": 2.2,
+     "text": "1 JAM KEMUDIAN...",
+     "size": 0.08,
+     "rot": 0,
+     "sy": 0.2
+    },
+    {
+     "type": "text",
+     "t": 50.1,
+     "dur": 0.9,
+     "text": "SLURP~",
+     "size": 0.08,
+     "rot": -6,
+     "sx": 0.62,
+     "sy": 0.32
+    },
+    {
+     "type": "text",
+     "t": 53.3,
+     "dur": 1.0,
+     "text": "!!!",
+     "size": 0.12,
+     "rot": -6,
+     "sx": 0.5,
+     "sy": 0.24
+    },
+    {
+     "type": "shake",
+     "t": 53.3,
+     "dur": 0.3,
+     "amp": 0.02
+    }
+   ],
+   "dialog": [
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 0.13,
+     "dur": 1.9,
+     "text": "Pak Hasan pesan kopi di warung Bu Atin."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 2.55,
+     "dur": 1.24,
+     "text": "Kopinya datang."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 4.04,
+     "dur": 1.13,
+     "text": "Asapnya mengepul."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 5.61,
+     "dur": 0.89,
+     "text": "Panas sekali!"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 6.99,
+     "dur": 1.22,
+     "text": "Pak Hasan meniup pelan."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 8.93,
+     "dur": 0.32,
+     "text": "“Fuh.”"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 9.91,
+     "dur": 0.91,
+     "text": "Masih panas."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 11.19,
+     "dur": 1.42,
+     "text": "Pak Hasan meniup lebih kencang."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 13.13,
+     "dur": 0.5,
+     "text": "“Fuuuh!”"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 14.33,
+     "dur": 1.03,
+     "text": "Masih panas."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 15.75,
+     "dur": 2.49,
+     "text": "Pak Hasan tarik napas paaanjang..."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 18.67,
+     "dur": 0.92,
+     "text": "“FUUUUUH!”"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 20.02,
+     "dur": 0.9,
+     "text": "Kopinya muncrat..."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 21.26,
+     "dur": 1.05,
+     "text": "kena muka Bu Atin!"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 22.68,
+     "dur": 0.38,
+     "text": "Byur!"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 23.53,
+     "dur": 0.82,
+     "text": "Bu Atin diam."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 24.86,
+     "dur": 0.74,
+     "text": "Mukanya cokelat."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 26.21,
+     "dur": 1.23,
+     "text": "Kumisnya jadi dua."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 27.87,
+     "dur": 0.78,
+     "text": "Pak Hasan panik."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 28.95,
+     "dur": 0.82,
+     "text": "Dia ambil kipas."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 30.18,
+     "dur": 0.88,
+     "text": "Kipas pelan..."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 31.42,
+     "dur": 0.82,
+     "text": "kipas kencang..."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 32.55,
+     "dur": 1.15,
+     "text": "kipas paling kencang!"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 34.0,
+     "dur": 1.24,
+     "text": "Wuuush!"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 35.61,
+     "dur": 0.98,
+     "text": "Kopinya aman."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 37.12,
+     "dur": 1.59,
+     "text": "Tapi peci Pak RT terbang."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 39.09,
+     "dur": 1.01,
+     "text": "Sandal Bima terbang."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 40.4,
+     "dur": 1.15,
+     "text": "Si Oyen ikut terbang!"
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 41.97,
+     "dur": 1.77,
+     "text": "Akhirnya Pak Hasan duduk diam."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 44.29,
+     "dur": 0.55,
+     "text": "Menunggu."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 45.38,
+     "dur": 0.73,
+     "text": "Lama sekali."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 46.54,
+     "dur": 1.22,
+     "text": "Sampai kopinya dingin."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 48.17,
+     "dur": 1.45,
+     "text": "Pak Hasan senyum, lalu minum."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 50.1,
+     "dur": 0.43,
+     "text": "Slurp."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 51.07,
+     "dur": 0.62,
+     "text": "“Bu Atin..."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 52.04,
+     "dur": 0.71,
+     "text": "kopinya dingin."
+    },
+    {
+     "who": "narator",
+     "noname": true,
+     "at": 53.25,
+     "dur": 0.76,
+     "text": "Minta yang panas, ya.”"
+    },
+    {
+     "who": "hasan",
+     "nosub": true,
+     "emo": "happy",
+     "at": 51.07,
+     "dur": 2.94,
+     "text": "Bu Atin... kopinya dingin. Minta yang panas, ya."
+    }
+   ],
+   "looks": [
+    {
+     "t0": 0,
+     "t1": 4.0,
+     "who": "hasan",
+     "at": "atin"
+    },
+    {
+     "t0": 4.0,
+     "t1": 18.6,
+     "who": "hasan",
+     "at": [
+      1.48,
+      1.08,
+      7.9
+     ]
+    },
+    {
+     "t0": 0,
+     "t1": 20.0,
+     "who": "atin",
+     "at": "hasan"
+    },
+    {
+     "t0": 20.0,
+     "t1": 22.68,
+     "who": "atin",
+     "at": [
+      1.48,
+      1.08,
+      7.9
+     ]
+    },
+    {
+     "t0": 18.6,
+     "t1": 23.5,
+     "who": "hasan",
+     "at": "atin"
+    },
+    {
+     "t0": 22.68,
+     "t1": 41.6,
+     "who": "atin",
+     "at": "hasan"
+    },
+    {
+     "t0": 29.3,
+     "t1": 35.6,
+     "who": "hasan",
+     "at": [
+      1.48,
+      1.08,
+      7.9
+     ]
+    },
+    {
+     "t0": 0,
+     "t1": 37.0,
+     "who": "rt",
+     "at": [
+      -2.5500000000000003,
+      0.9,
+      7.16
+     ]
+    },
+    {
+     "t0": 37.1,
+     "t1": 39.0,
+     "who": "rt",
+     "at": [
+      -5.35,
+      2.8,
+      7.06
+     ]
+    },
+    {
+     "t0": 39.0,
+     "t1": 45.3,
+     "who": "rt",
+     "at": "hasan"
+    },
+    {
+     "t0": 0,
+     "t1": 39.0,
+     "who": "bima",
+     "at": "hasan"
+    },
+    {
+     "t0": 39.1,
+     "t1": 40.6,
+     "who": "bima",
+     "at": [
+      -3.5,
+      2.0,
+      6.0
+     ]
+    },
+    {
+     "t0": 40.6,
+     "t1": 54.28,
+     "who": "bima",
+     "at": "hasan"
+    },
+    {
+     "t0": 41.6,
+     "t1": 51.0,
+     "who": "atin",
+     "at": "hasan"
+    },
+    {
+     "t0": 43.4,
+     "t1": 51.0,
+     "who": "hasan",
+     "at": [
+      2.1,
+      0.9,
+      6.1000000000000005
+     ]
+    },
+    {
+     "t0": 51.0,
+     "t1": 54.28,
+     "who": "hasan",
+     "at": "atin"
+    },
+    {
+     "t0": 51.0,
+     "t1": 54.28,
+     "who": "atin",
+     "at": "hasan"
+    }
+   ],
+   "visual": "",
+   "narasi": ""
+  }
+ ]
+}

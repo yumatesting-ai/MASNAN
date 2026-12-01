@@ -18,7 +18,7 @@ module.exports = {
     duduk_meja: { x: -2.85, z: 7.46, seat: 0.48 },        // bangku di belakang meja (menghadap kamera)
     duduk_depan_meja: { x: -0.35, z: 7.36, seat: 0.48 },   // bangku depan meja jualan (membelakangi kamera)
     duduk_depan_meja2: { x: 0.2, z: 7.36, seat: 0.48 },
-    pesan: { x: 1.3, z: 7.95 },                            // berdiri di depan meja jualan untuk memesan (hadap Bu Atin)
+    pesan: { x: 1.3, z: 7.95 }, kursi_plastik: { x: 2.2, z: 6.4, seat: 0.42 },                            // berdiri di depan meja jualan untuk memesan (hadap Bu Atin)
     // titik belok agar jalan tidak menembus meja/bangku/tiang
     belok_masuk: { x: 0.9, z: 6.6 }, belok_meja: { x: -1.55, z: 6.3 }, celah_meja: { x: -1.85, z: 7.3 }, celah_dalam: { x: -2.6, z: 7.3 }, keluar_kanan: { x: 3.6, z: 4.1 },
     jalan_kiri: { x: -2.4, z: 4.2 }, jalan_kanan: { x: 3.0, z: 4.4 }, samping: { x: 3.4, z: 7.6 },
@@ -51,7 +51,7 @@ module.exports = {
     { name: "rumah kanan", x0: 5.2, x1: 12.2, z0: 9, z1: 15 }, { name: "tabung gas", x: -2.2, z: 9.6, r: 0.2 },
     { name: "ayam betina", x: 2.6, z: 7.6, r: 0.22 }, { name: "ayam jago", x: -3.0, z: 5.3, r: 0.22 },
   ],
-  build(w, { t = 0 } = {}) {
+  build(w, { t = 0, opts = {} } = {}) {
     P.sky(w, { clouds: [[0.22, 0.08, 1], [0.8, 0.12, 0.9]] });
     w.ground([[-30, 0, -20], [30, 0, -20], [30, 0, 60], [-30, 0, 60]], P.PAL.dirt, { stroke: false });
     w.ground([[-30, 0.002, -20], [30, 0.002, -20], [30, 0.002, 3.0], [-30, 0.002, 3.0]], P.PAL.concrete, { stroke: false, bias: -0.1 }); // jalan cor
@@ -166,7 +166,7 @@ module.exports = {
     P.chicken(w, -3.0, 5.3, { t, kind: "jago", phase: 1.4 });
 
     // ---- kehidupan ----
-    LIFE.cat(w, -4.0, 6.8, { mode: "sit", flip: true });                       // kucing duduk dekat meja kayu
+    if (!(opts && opts.noCat)) LIFE.cat(w, -4.0, 6.8, { mode: "sit", flip: true });                       // kucing duduk dekat meja kayu
     LIFE.smoke(w, 2.3, 8.55, { y: 1.15 });                                     // uap ceret di kompor
     LIFE.butterfly(w, -4.6, 10.2, { y: 0.9 });
     LIFE.kite(w, 5, 40, { y: 18 });
