@@ -18,10 +18,10 @@ NARR = [(0.13, 2.03, "Pak Hasan pesan kopi di warung Bu Atin."), (2.55, 3.79, "K
  (53.25, 54.01, "Minta yang panas, ya.”")]
 QUOTES = [("hasan", 51.07, 54.01, "Bu Atin... kopinya dingin. Minta yang panas, ya.", "happy")]
 OYEN = {"color": "#e59a4c", "stripe": "#b8692c"}
-HASAN, ATIN, RT, BIMA = (1.3, 7.95), (0.75, 9.15), (-2.85, 7.46), (-1.0, 6.4)
+HASAN, ATIN, RT, BIMA = (1.35, 7.9), (0.35, 7.9), (-2.85, 7.46), (-1.0, 6.4)   # Bu Atin berdiri di samping Pak Hasan (saling berhadapan)
 KURSI = (2.2, 6.4); BANGKU_OYEN = (-0.9, 0.48, 7.36)
-CUP = (1.48, 1.08, 7.9)               # gelas kopi di tangan Pak Hasan (dekat mulut)
-ATIN_FACE = (0.78, 1.48, 9.1)
+CUP = (1.08, 1.12, 7.88)               # gelas kopi tepat di depan mulut Pak Hasan (saat meniup)
+ATIN_FACE = (0.5, 1.02, 7.87)
 DIRTY = "dirty=1;coffeeMus=1"
 
 def seq(who, start, parts, end=END):
@@ -33,15 +33,15 @@ def seq(who, start, parts, end=END):
 
 C = "face=l"   # Pak Hasan menghadap Bu Atin (kiri)
 CAST = ", ".join([
- seq("hasan", "pesan", [(0, "order"), (2.55, "receive"), (4.0, f"coffee_hold{{{C}}}"), (5.61, f"coffee_hot{{{C}}}"), (6.99, f"coffee_hold{{{C};expr=determined}}"),
+ seq("hasan", f"{HASAN[0]},{HASAN[1]}", [(0, "idle_side{face=l;expr=smile}"), (2.55, "idle_side{face=l;armR=45;elbowR=40;expr=happy}"), (3.3, f"coffee_hold{{{C};expr=happy}}"), (4.0, f"coffee_hold{{{C}}}"), (5.61, f"coffee_hot{{{C}}}"), (6.99, f"coffee_hold{{{C};expr=determined}}"),
    (8.4, f"blow_soft{{{C}}}"), (9.91, f"coffee_hold{{{C};expr=deadpan}}"), (11.19, f"coffee_hold{{{C};expr=determined}}"), (12.4, f"blow_hard{{{C}}}"),
    (14.33, f"coffee_hold{{{C};expr=badmood}}"), (15.75, f"inhale{{{C}}}"), (18.55, f"blow_huge{{{C}}}"), (20.0, f"coffee_hold{{{C};expr=shocked}}"),
    (23.53, f"coffee_hold{{{C};expr=nervous;sweat=1}}"), (26.21, f"coffee_hold{{{C};expr=sheepish}}"), (27.87, f"coffee_panic{{{C}}}"),
    (29.3, f"coffee_hold{{{C};holdL=fan;armL=40;elbowL=60;expr=determined}}"), (30.18, f"fan_coffee1{{{C}}}"), (31.42, f"fan_coffee2{{{C}}}"),
-   (32.55, f"fan_coffee3{{{C}}}"), (35.61, f"fan_coffee3{{{C};steam=0}}"), (41.6, f"walk{{holdR=coffee;armR=-24;elbowR=138;steam=0}}@1.3,7.95>1.3,6.6>kursi_plastik"),
+   (32.55, f"fan_coffee3{{{C}}}"), (35.61, f"fan_coffee3{{{C};steam=0}}"), (41.6, f"walk{{holdR=coffee;armR=-24;elbowR=138;steam=0}}@1.35,7.9>1.3,5.85>kursi_plastik"),
    (43.4, "sit_wait_coffee{steam=0}"), (48.17, "sit_drink{steam=0;expr=smile}"), (51.07, "sit_wait_coffee{steam=0;armL=-8;elbowL=30;headTilt=0;expr=smile;eyes=happy}")]),
- seq("atin", "balik_etalase", [(0, "nod"), (2.55, "give"), (4.0, "idle_three{face=r}"), (15.75, "idle_three{face=r;expr=suspicious}"),
-   (18.67, "idle_three{face=r;expr=surprised}"), (20.0, "idle{expr=shocked;eyes=wide}"), (22.68, f"idle{{expr=deadpan;{DIRTY}}}"),
+ seq("atin", f"{ATIN[0]},{ATIN[1]}", [(0, "idle_side{face=r;expr=smile}"), (2.55, "idle_side{face=r;armR=60;elbowR=20;holdR=coffee;expr=smile}"), (3.3, "idle_side{face=r;expr=smile}"),
+   (15.75, "idle_side{face=r;expr=suspicious}"), (18.67, "idle_side{face=r;expr=surprised}"), (20.0, "idle_side{face=r;expr=shocked;eyes=wide}"), (22.68, f"idle{{expr=deadpan;{DIRTY}}}"),
    (34.0, f"idle{{expr=deadpan;{DIRTY};hairSway=-4}}"), (41.6, f"idle_three{{face=r;expr=deadpan;{DIRTY}}}"),
    (53.25, f"idle_three{{face=r;expr=badmood;{DIRTY};anger=1}}")]),
  seq("rt", "duduk_meja", [(0, "sit_read"), (37.12, "sit{expr=shocked;noAcc=1;hold=null}"), (38.9, "sit{expr=deadpan;noAcc=1;gloom=1}"),
@@ -56,11 +56,11 @@ def F(t, txt, **k):
 def SH(t, amp=0.03, dur=0.35): return {"type": "shake", "t": t, "dur": dur, "amp": amp}
 FX = [
  # kipas bambu tergeletak di meja jualan sampai diambil Pak Hasan
- {"type": "prop", "kind": "fan", "hold": "start", "keys": [[0, 1.05, 0.96, 8.3, 80], [29.25, 1.05, 0.96, 8.3, 80], [29.3, 1.05, 0.96, 8.3, 80, 0, "hide"]]},
+ {"type": "prop", "kind": "fan", "hold": "start", "keys": [[0, 2.3, 0.96, 8.55, 80], [29.25, 2.3, 0.96, 8.55, 80], [29.3, 2.3, 0.96, 8.55, 80, 0, "hide"]]},   # di meja kompor
  # gumpalan kopi slow-motion dari gelas ke muka Bu Atin
- {"type": "prop", "kind": "blob", "hold": "none", "keys": [[18.75, *CUP, 0, 0, "hide"], [18.8, *CUP, 0], [20.02, CUP[0] - 0.12, CUP[1] + 0.12, CUP[2] + 0.15, -20, 0.04],
-   [22.65, ATIN_FACE[0] + 0.06, ATIN_FACE[1], ATIN_FACE[2] - 0.05, -40, 0.08], [22.7, *ATIN_FACE, 0, 0, "hide"]]},
- {"type": "splash", "t": 22.68, "x": ATIN_FACE[0], "y": ATIN_FACE[1], "z": ATIN_FACE[2] - 0.1, "n": 26, "size": 1.0, "color": "#6b3f22"},
+ {"type": "prop", "kind": "blob", "hold": "none", "keys": [[18.75, CUP[0] - 0.12, CUP[1], CUP[2], 0, 0, "hide"], [18.8, CUP[0] - 0.12, CUP[1], CUP[2], 0], [20.02, CUP[0] - 0.22, CUP[1] + 0.03, CUP[2] - 0.01, 0, 0.03],
+   [22.65, ATIN_FACE[0] + 0.06, ATIN_FACE[1], ATIN_FACE[2] - 0.02, 0, 0.04], [22.7, *ATIN_FACE, 0, 0, "hide"]]},
+ {"type": "splash", "t": 22.68, "x": ATIN_FACE[0], "y": ATIN_FACE[1], "z": ATIN_FACE[2] - 0.05, "n": 26, "size": 1.0, "color": "#6b3f22"},
  F(8.95, "fuh~", sx=0.62, sy=0.36, size=0.06, dur=0.7), F(13.13, "FUUUH!", sx=0.62, sy=0.34, size=0.08, dur=0.8),
  F(18.67, "FUUUUUH!!", sy=0.24, size=0.13, dur=1.2), SH(18.67, 0.04, 0.6),
  F(20.1, "SLOW MOTION...", sx=0.5, sy=0.15, size=0.05, rot=0, dur=2.4),
@@ -75,8 +75,8 @@ FX = [
  {"type": "prop", "kind": "sandal", "hold": "none", "keys": [[39.05, BIMA[0] + 0.05, 0.04, BIMA[1], 0, 0, "hide"], [39.1, BIMA[0] + 0.05, 0.04, BIMA[1], 0],
    [39.8, BIMA[0] - 0.8, 1.0, BIMA[1] - 0.3, -400, 0.4], [40.4, BIMA[0] - 1.9, 1.6, BIMA[1] - 0.5, -800, 0.2]]},
  {"type": "prop", "kind": "cat", "hold": "end", **OYEN, "keys": [[0, *BANGKU_OYEN, 0, 0, "sit"], [40.4, *BANGKU_OYEN, 0, 0, "sit"],
-   [41.0, BANGKU_OYEN[0] - 0.9, 1.4, BANGKU_OYEN[2] - 0.2, 0, 0.5, "leap", False], [41.8, BANGKU_OYEN[0] - 2.4, 2.3, BANGKU_OYEN[2] - 0.4, 0, 0.3, "leap", False],
-   [45.3, BANGKU_OYEN[0] - 4.2, 3.0, BANGKU_OYEN[2] - 0.4, 0, 0, "hide"], [45.38, *BANGKU_OYEN, 0, 0, "sleep"]]},
+   [41.0, BANGKU_OYEN[0] - 0.4, 1.6, BANGKU_OYEN[2] - 0.35, 0, 0.5, "leap", False], [41.5, -1.55, 2.44, 6.7, 0, 0.35, "leap", False],
+   [41.55, -1.55, 2.44, 6.7, 0, 0, "sit"], [45.3, -1.55, 2.44, 6.7, 0, 0, "sit"], [45.38, -1.55, 2.44, 6.7, 0, 0, "sleep"]]},   # mendarat di tepi atap warung
  F(37.15, "PECI!", sx=0.3, sy=0.3, size=0.07, dur=0.9), F(39.1, "SANDAL!", sx=0.3, sy=0.3, size=0.07, dur=0.9), F(40.45, "MEOOONG!", sx=0.32, sy=0.28, size=0.08, dur=1.1),
  F(45.4, "1 JAM KEMUDIAN...", sy=0.2, size=0.08, rot=0, dur=2.2),
  F(50.1, "SLURP~", sx=0.62, sy=0.32, size=0.08, dur=0.9),
@@ -85,33 +85,33 @@ FX = [
 
 def cam(x, y, z, f, h=0.47): return {"x": x, "y": y, "z": z, "f": f, "horizon": h}
 SHOTS = [
- (0.0, cam(0.6, 1.9, 1.4, 760, 0.38), cam(0.75, 1.45, 3.2, 860)),        # crane turun ke warung: Pak Hasan memesan
- (2.5, cam(1.0, 1.35, 5.4, 1050), cam(1.0, 1.35, 5.6, 1100)),              # Bu Atin menyerahkan kopi
- (4.0, cam(1.22, 0.92, 7.05, 1350, 0.4), cam(1.22, 0.92, 7.1, 1450, 0.4)),  # insert: asap mengepul
- (5.55, cam(1.15, 1.35, 6.1, 1400), cam(1.15, 1.35, 6.25, 1500)),           # "Panas sekali!"
- (6.95, cam(1.2, 1.3, 5.9, 1250), cam(1.2, 1.3, 6.05, 1350)),               # tiup pelan
- (11.15, cam(1.2, 1.3, 6.15, 1450), cam(1.2, 1.3, 6.3, 1600)),              # tiup kencang (lebih dekat)
- (15.7, cam(1.3, 0.85, 6.4, 1250, 0.66), cam(1.3, 0.85, 6.6, 1500, 0.66)),  # tarik napas: low angle push-in
- (18.6, cam(1.1, 1.3, 6.4, 1100), cam(1.1, 1.3, 6.45, 1150)),              # FUUUUH! dua tokoh
- (20.0, cam(1.05, 1.32, 6.6, 1250), cam(0.9, 1.38, 6.85, 1400)),              # SLOW MOTION: kamera mengikuti gumpalan kopi
- (22.65, cam(0.8, 1.45, 7.95, 1500), cam(0.8, 1.45, 8.0, 1550)),            # BYUR! muka Bu Atin
- (23.5, cam(0.8, 1.42, 7.75, 1300), cam(0.8, 1.42, 7.95, 1400)),            # Bu Atin diam, muka cokelat (push-in pelan)
- (26.15, cam(1.05, 1.42, 6.9, 1350), cam(1.05, 1.42, 6.95, 1400)),              # dua kumis
- (27.8, cam(1.15, 1.3, 5.7, 1100), cam(1.1, 1.3, 5.85, 1150)),              # panik, ambil kipas
- (30.15, cam(1.2, 1.25, 5.6, 1100), cam(1.2, 1.25, 5.7, 1150)),             # kipas pelan
- (31.4, cam(1.25, 1.25, 6.0, 1350), cam(1.25, 1.25, 6.1, 1400)),            # kipas kencang
- (32.5, cam(1.3, 1.2, 6.35, 1650), cam(1.3, 1.2, 6.45, 1800)),              # kipas paling kencang
- (33.95, cam(-0.2, 1.4, 3.0, 800), cam(-0.2, 1.4, 3.2, 820)),               # WUUUSH! lebar: seluruh warung
- (35.55, cam(1.22, 0.92, 7.05, 1350, 0.4), cam(1.22, 0.92, 7.1, 1450, 0.4)), # insert: kopi aman (asap hilang)
- (37.05, cam(-2.7, 1.4, 4.9, 1000), cam(-3.9, 2.0, 4.5, 900)),             # peci Pak RT terbang (pan ikut)
- (39.0, cam(-1.2, 0.95, 4.3, 950), cam(-2.4, 1.5, 4.0, 850)),              # sandal Bima terbang
- (40.35, cam(-1.4, 1.2, 4.4, 900), cam(-3.4, 2.1, 3.8, 820)),               # Oyen terbang
- (41.9, cam(1.7, 1.25, 3.9, 1050), cam(1.9, 1.15, 4.3, 1150)),              # duduk menunggu
- (45.35, cam(0.6, 1.4, 2.6, 900), cam(0.7, 1.4, 2.9, 930)),                 # 1 JAM KEMUDIAN (semua tampak)
- (46.5, cam(2.1, 0.78, 5.55, 1300, 0.4), cam(2.1, 0.78, 5.6, 1400, 0.4)),  # kopi dingin (tanpa asap)
- (48.1, cam(2.15, 1.15, 4.9, 1350), cam(2.15, 1.15, 5.0, 1450)),            # senyum, minum, slurp
- (51.0, cam(1.5, 1.3, 4.3, 950), cam(1.5, 1.3, 4.45, 980)),                 # "Bu Atin... minta yang panas"
- (53.2, cam(0.8, 1.42, 7.75, 1350), cam(0.8, 1.42, 7.9, 1500)),             # reaksi Bu Atin
+ (0.0, cam(0.6, 1.9, 1.4, 760, 0.38), cam(0.85, 1.4, 3.6, 860)),          # crane turun ke warung: Pak Hasan memesan ke Bu Atin
+ (2.5, cam(0.85, 1.25, 6.0, 1150), cam(0.85, 1.25, 6.15, 1200)),           # Bu Atin menyerahkan kopi (dua tokoh berhadapan)
+ (4.0, cam(0.95, 1.02, 7.0, 1450, 0.45), cam(0.95, 1.04, 7.05, 1600, 0.45)),  # insert: asap mengepul
+ (5.55, cam(1.15, 1.3, 6.5, 1450), cam(1.15, 1.3, 6.6, 1550)),             # "Panas sekali!"
+ (6.95, cam(1.1, 1.28, 6.45, 1450), cam(1.1, 1.28, 6.55, 1550)),           # tiup pelan (mulut ke gelas)
+ (11.15, cam(1.12, 1.3, 6.7, 1650), cam(1.12, 1.3, 6.8, 1800)),            # tiup kencang (lebih dekat)
+ (15.7, cam(1.25, 0.85, 6.4, 1250, 0.66), cam(1.25, 0.85, 6.6, 1500, 0.66)),  # tarik napas: low angle push-in
+ (18.6, cam(0.85, 1.25, 6.0, 1150), cam(0.85, 1.25, 6.05, 1180)),          # FUUUUH! dua tokoh berhadapan
+ (20.0, cam(0.8, 1.15, 6.3, 1200), cam(0.75, 1.15, 6.45, 1350)),          # SLOW MOTION: gumpalan melayang ke muka Bu Atin
+ (22.65, cam(0.45, 1.2, 7.05, 1350), cam(0.45, 1.2, 7.1, 1400)),           # BYUR! muka Bu Atin
+ (23.5, cam(0.4, 1.2, 6.95, 1250), cam(0.4, 1.2, 7.1, 1350)),              # Bu Atin diam, muka cokelat
+ (26.15, cam(0.85, 1.28, 6.55, 1350), cam(0.85, 1.28, 6.6, 1400)),         # dua kumis
+ (27.8, cam(1.05, 1.25, 5.9, 1150), cam(1.05, 1.25, 6.05, 1200)),          # panik, ambil kipas
+ (30.15, cam(1.15, 1.15, 6.1, 1250), cam(1.15, 1.15, 6.2, 1300)),          # kipas pelan
+ (31.4, cam(1.15, 1.15, 6.4, 1450), cam(1.15, 1.15, 6.5, 1550)),           # kipas kencang
+ (32.5, cam(1.15, 1.15, 6.7, 1700), cam(1.15, 1.15, 6.8, 1850)),           # kipas paling kencang
+ (33.95, cam(-0.2, 1.4, 3.0, 800), cam(-0.2, 1.4, 3.2, 820)),              # WUUUSH! lebar: seluruh warung
+ (35.55, cam(1.05, 1.02, 7.0, 1500, 0.45), cam(1.05, 1.02, 7.05, 1550, 0.45)),  # insert: kopi aman (asap hilang)
+ (37.05, cam(-2.7, 1.4, 4.9, 1000), cam(-3.4, 1.8, 4.6, 900)),             # peci Pak RT terbang (pan ikut)
+ (39.0, cam(-1.2, 0.95, 4.3, 950), cam(-2.0, 1.3, 4.1, 880)),              # sandal Bima terbang
+ (40.35, cam(-1.0, 1.4, 4.4, 950), cam(-1.3, 2.0, 4.0, 900)),              # Oyen terbang -> mendarat di atap
+ (41.9, cam(1.7, 1.25, 3.9, 1050), cam(1.9, 1.15, 4.3, 1150)),             # duduk menunggu
+ (45.35, cam(0.2, 1.6, 2.4, 850), cam(0.3, 1.6, 2.7, 880)),                # 1 JAM KEMUDIAN (semua tampak, Oyen tidur di atap)
+ (46.5, cam(2.1, 0.78, 5.35, 1300, 0.4), cam(2.1, 0.78, 5.4, 1400, 0.4)),  # kopi dingin (tanpa asap)
+ (48.1, cam(2.15, 1.1, 4.75, 1350), cam(2.15, 1.1, 4.85, 1450)),           # senyum, minum, slurp
+ (51.0, cam(1.2, 1.3, 3.3, 800), cam(1.2, 1.3, 3.5, 820)),                # "Bu Atin... minta yang panas"
+ (53.2, cam(0.4, 1.2, 6.95, 1300), cam(0.4, 1.2, 7.1, 1450)),              # reaksi Bu Atin
 ]
 CUT = lambda t, c: dict(t=round(t, 2), ease="cut", **c)
 CAMKEYS = []

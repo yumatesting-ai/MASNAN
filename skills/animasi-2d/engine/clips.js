@@ -498,36 +498,34 @@
     // baju bergerak-gerak (ada ikan di dalam): badan menggeliat geli, tangan menepuk-nepuk perut, tertawa kegelian
     shirt_wiggle: { duration: 1.2, view: "front", smooth: 0.005, pose: (t) => ({ armL: 25 + 15 * Math.sin(t * 16), elbowL: 100, armR: 25 - 15 * Math.sin(t * 16), elbowR: 100,
       bodyX: 3 * Math.sin(t * 22), squash: 0.05 * Math.sin(t * 15), headTilt: 6 * Math.sin(t * 11), expr: "laugh", eyes: "cry", mouth: "grin", sweat: false, fx: t / 0.3 }) },
-    // ---------- KOPI KEPANASAN (berdiri tampak serong, gelas kopi di tangan kanan dekat mulut) ----------
-    coffee_hold: { duration: 3, view: "three", pose: (t) => ({ ...life(t, 3), holdR: "coffee", armR: -24, elbowR: 138, holdTilt: 4, steamT: t,
-      armL: -6, elbowL: 20, pitch: 0.25, lookY: 0.6, blink: blinkAt(t, [1.4]) }) },
-    // panas! tangan kiri mengibas-ngibas, menjulurkan lidah
-    coffee_hot: { duration: 1, view: "three", pose: (t) => ({ ...life(t, 1), holdR: "coffee", armR: -24, elbowR: 138, holdTilt: 4, steamT: t,
-      armL: 70 + 25 * Math.sin(t * 25), elbowL: -40, expr: "shocked", mouth: "tongue", eyes: "wide", sweat: true, blush: 0.8 }) },
-    // meniup kopi; lvl 1 pelan, 2 kencang (pipi menggembung, asap terdorong)
-    blow_soft: { duration: 1.4, view: "three", smooth: 0.01, pose: (t) => { const b = kf(t, [[0, 0], [0.35, 0.3, "out"], [0.5, 1], [1.0, 1], [1.4, 0, "io"]]);
-      return { ...life(t, 1.4), holdR: "coffee", armR: -24, elbowR: 138, holdTilt: 4, steamT: t, steamBlow: 0.4 * b, puff: 0.35 * kf(t, [[0, 0], [0.35, 1], [0.5, 0.4], [1.4, 0]]),
-        armL: -6, elbowL: 20, mouth: b > 0.5 ? "small" : "flat", pitch: 0.25, lean: -2 * b, eyes: "half" }; } },
-    blow_hard: { duration: 1.4, view: "three", smooth: 0.008, pose: (t) => { const b = kf(t, [[0, 0], [0.3, 0.2, "out"], [0.45, 1], [1.0, 1], [1.4, 0, "io"]]);
-      return { ...life(t, 1.4), holdR: "coffee", armR: -24, elbowR: 138, holdTilt: 4, steamT: t, steamBlow: 0.9 * b, puff: 0.8 * kf(t, [[0, 0], [0.3, 1], [0.45, 0.5], [1.4, 0]]),
-        armL: 20 * b, elbowL: 40, mouth: b > 0.5 ? "o" : "flat", pitch: 0.2, lean: -5 * b, eyes: b > 0.5 ? "closed" : "half", hairSway: 2 * b }; } },
-    // tarik napas paaanjang: dada mengembang, badan naik, pipi makin besar, mata terpejam, tangan kiri terangkat
-    inhale: { duration: 2.5, view: "three", smooth: 0.01, pose: (t) => { const k = kf(t, [[0, 0], [2.3, 1, "io"], [2.5, 1]]);
-      return { holdR: "coffee", armR: -24, elbowR: 138, holdTilt: 4, steamT: t, armL: 35 * k, elbowL: 60 * k, lean: 7 * k, bodyY: -7 * k, squash: -0.07 * k,
-        breathe: 3 * k, puff: k, eyes: "closed", mouth: "smallflat", pitch: -0.35 * k, headTilt: -3 * k, sweat: false }; } },
-    // FUUUH! semburan maksimal: badan menyentak ke depan, pipi kempis, mulut bulat besar, rambut tertiup
-    blow_huge: { once: true, duration: 1.2, view: "three", smooth: 0.004, pose: (t) => { const b = kf(t, [[0, 0], [0.12, 1, "out"], [1.0, 1], [1.2, 0.6]]);
-      return { holdR: "coffee", armR: -24 + 10 * b, elbowR: 138 - 15 * b, holdTilt: 4 - 30 * b, steamT: t, steamBlow: 1, steam: 0.3, puff: Math.max(0, 1 - t * 6),
-        armL: 25 * b, elbowL: 40, lean: -16 * b, bodyX: -3 * b, squash: 0.05 * b, mouth: "shout", eyes: "closed", pitch: 0.1,
+    // ---------- KOPI KEPANASAN (TAMPAK SAMPING menghadap lawan bicara; gelas di tangan kanan) ----------
+    // HOLD = gelas di depan dada; MOUTH = gelas tepat di depan mulut (meniup/menyeruput: kepala menunduk ke gelas)
+    coffee_hold: { duration: 3, view: "side", pose: (t) => ({ ...life(t, 3), holdR: "coffee", armR: 48, elbowR: 78, holdTilt: 0, steamT: t,
+      armL: -4, elbowL: 15, blink: blinkAt(t, [1.4]) }) },
+    coffee_hot: { duration: 1, view: "side", pose: (t) => ({ ...life(t, 1), holdR: "coffee", armR: 48, elbowR: 78, steamT: t,
+      armL: 120 + 20 * Math.sin(t * 25), elbowL: 40, expr: "shocked", mouth: "tongue", eyes: "wide", sweat: true, blush: 0.8, lean: 6 }) },
+    blow_soft: { duration: 1.4, view: "side", smooth: 0.01, pose: (t) => { const b = kf(t, [[0, 0], [0.35, 0.3, "out"], [0.5, 1], [1.0, 1], [1.4, 0, "io"]]);
+      return { ...life(t, 1.4), holdR: "coffee", armR: 80, elbowR: 70, steamT: t, steamBlow: 0.5 * b, puff: 0.35 * kf(t, [[0, 0], [0.35, 1], [0.5, 0.4], [1.4, 0]]),
+        armL: -4, elbowL: 15, mouth: b > 0.5 ? "small" : "flat", pitch: 0.35, lookX: 1, lookY: 0.6, eyes: "half" }; } },
+    blow_hard: { duration: 1.4, view: "side", smooth: 0.008, pose: (t) => { const b = kf(t, [[0, 0], [0.3, 0.2, "out"], [0.45, 1], [1.0, 1], [1.4, 0, "io"]]);
+      return { ...life(t, 1.4), holdR: "coffee", armR: 80, elbowR: 70, steamT: t, steamBlow: 1 * b, puff: 0.85 * kf(t, [[0, 0], [0.3, 1], [0.45, 0.5], [1.4, 0]]),
+        armL: 10 * b, elbowL: 30, mouth: b > 0.5 ? "o" : "flat", pitch: 0.35, lookX: 1, lookY: 0.6, lean: -3 * b, eyes: b > 0.5 ? "closed" : "half", hairSway: 2 * b }; } },
+    // tarik napas paaanjang: gelas turun ke dada, badan condong ke belakang & naik, pipi makin besar, mata terpejam
+    inhale: { duration: 2.5, view: "side", smooth: 0.01, pose: (t) => { const k = kf(t, [[0, 0], [2.3, 1, "io"], [2.5, 1]]);
+      return { holdR: "coffee", armR: 80 - 30 * k, elbowR: 70 + 10 * k, steamT: t, armL: -4 + 30 * k, elbowL: 15 + 40 * k, lean: 9 * k, bodyY: -7 * k, squash: -0.07 * k,
+        breathe: 3 * k, puff: k, eyes: "closed", mouth: "smallflat", pitch: -0.35 * k, sweat: false }; } },
+    // FUUUH! gelas tersentak ke depan setinggi mulut, badan menyentak ke depan, semburan keluar ke arah lawan bicara
+    blow_huge: { once: true, duration: 1.2, view: "side", smooth: 0.004, pose: (t) => { const b = kf(t, [[0, 0], [0.12, 1, "out"], [1.0, 1], [1.2, 0.6]]);
+      return { holdR: "coffee", armR: 50 + 40 * b, elbowR: 80 - 40 * b, holdTilt: -15 * b, steamT: t, steamBlow: 1, steam: 0.3, puff: Math.max(0, 1 - t * 6),
+        armL: -4 + 20 * b, elbowL: 30, lean: -14 * b, squash: 0.05 * b, mouth: "shout", eyes: "closed", pitch: 0.1,
         bodyY: 1.5 * Math.sin(t * 50) * b, hairSway: 6 * b, fx: t / 0.3 }; } },
-    // panik: menengok kanan-kiri, keringat, kopi tetap di tangan
-    coffee_panic: { duration: 1.2, view: "three", pose: (t) => ({ ...life(t, 1.2), holdR: "coffee", armR: -24, elbowR: 138, holdTilt: 4, steamT: t,
-      armL: 80 + 20 * Math.sin(t * 14), elbowL: -30, expr: "nervous", mouth: "wavy", sweat: true, lookX: Math.sin(t * 6) * 1.2, bodyX: 1.5 * Math.sin(t * 12) }) },
-    // MENGIPAS kopi dengan kipas bambu (tangan kiri); lvl 1 pelan, 2 kencang, 3 paling kencang (badan ikut bergoyang)
-    ...Object.fromEntries([[1, 0.8, 22, 0.4], [2, 0.36, 32, 0.8], [3, 0.16, 42, 1]].map(([lv, per, amp, sb]) => [`fan_coffee${lv}`, { duration: per * 4, view: "three", pose: (t) => ({
-      ...life(t, per * 4), holdR: "coffee", armR: -24, elbowR: 138, holdTilt: 4, steamT: t, steamBlow: sb * (0.6 + 0.4 * Math.abs(Math.sin(TAU * t / per))),
-      holdL: "fan", armL: 15 + amp * 0.6 * Math.sin(TAU * t / per), elbowL: 95 + amp * 0.5 * Math.sin(TAU * t / per), holdTilt: 4, bodyX: (lv - 1) * 1.4 * Math.sin(TAU * t / per),
-      expr: lv === 3 ? "effort" : "determined", mouth: lv === 3 ? "teeth" : "flat", sweat: lv > 1, hairSway: lv * 1.5 * Math.sin(TAU * t / per), fx: t / 0.3 }) }])),
+    coffee_panic: { duration: 1.2, view: "side", pose: (t) => ({ ...life(t, 1.2), holdR: "coffee", armR: 48, elbowR: 78, steamT: t,
+      armL: 130 + 25 * Math.sin(t * 14), elbowL: 30, expr: "nervous", mouth: "wavy", sweat: true, bodyX: 1.5 * Math.sin(t * 12), lean: 3 * Math.sin(t * 6) }) },
+    // MENGIPAS gelas di depan dada dengan kipas bambu (tangan kiri, naik-turun di depan gelas); lvl 1/2/3
+    ...Object.fromEntries([[1, 0.8, 14, 0.4], [2, 0.36, 20, 0.8], [3, 0.16, 26, 1]].map(([lv, per, amp, sb]) => [`fan_coffee${lv}`, { duration: per * 4, view: "side", pose: (t) => ({
+      ...life(t, per * 4), holdR: "coffee", armR: 48, elbowR: 78, steamT: t, steamBlow: sb * (0.6 + 0.4 * Math.abs(Math.sin(TAU * t / per))),
+      holdL: "fan", armL: 62 + amp * Math.sin(TAU * t / per), elbowL: 50 - amp * 0.6 * Math.sin(TAU * t / per), holdTilt: 0, bodyX: (lv - 1) * 1.2 * Math.sin(TAU * t / per),
+      expr: lv === 3 ? "effort" : "determined", mouth: lv === 3 ? "teeth" : "flat", sweat: lv > 1, lookX: 1, lookY: 0.5, pitch: 0.2, hairSway: lv * 1.5 * Math.sin(TAU * t / per), fx: t / 0.3 }) }])),
     // duduk menunggu lama: bosan, kepala ditopang tangan, kopi di tangan (asap makin hilang -> pose.steam di-override)
     sit_wait_coffee: { duration: 3, view: "front", pose: (t) => ({ ...life(t, 3), sit: 1, holdR: "coffee", armR: -30, elbowR: 90, steamT: t,
       armL: 150, elbowL: 150, headTilt: 10, expr: "deadpan", eyes: "half", mouth: "flat", blink: blinkAt(t, [1.2, 2.6]) }) },

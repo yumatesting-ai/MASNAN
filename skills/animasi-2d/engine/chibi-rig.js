@@ -391,7 +391,7 @@ function createRig(design) {
     // wajah kecipratan kopi: noda gelap + tetesan yang mengalir (p.dirty 0..1, p.fx menggerakkan tetesan)
     if (p.dirty > 0) {
       const k = Math.min(1, p.dirty), dy = (p.fx * 14) % 14;
-      out += `<g clip-path="url(#${ID}-${faceClip})" opacity="${(0.8 * k).toFixed(2)}" fill="${require("./life.js").col("#5c5c5c") === "#5c5c5c" ? "#5c5c5c" : "#7a4a28"}">
+      out += `<g clip-path="url(#${ID}-${faceClip})" opacity="${(0.8 * k).toFixed(2)}" fill="${require("./theme.js").COLOR ? "#7a4a28" : "#5c5c5c"}">
         <path d="M96,120 C110,104 132,112 140,126 C146,140 128,146 116,140 C104,150 90,138 96,120 Z"/>
         <path d="M170,112 C186,104 204,116 200,132 C196,146 178,140 174,150 C164,146 160,124 170,112 Z"/>
         <path d="M128,176 C140,168 162,170 168,182 C172,196 150,200 140,196 C126,198 120,186 128,176 Z"/>
@@ -750,7 +750,10 @@ function createRig(design) {
     // duduk: badan naik/turun ke tinggi kursi, kaki memendek (paha mengarah ke kamera), telapak menggantung
     const SIT = p.sit, seatU = (p.seat * 270) / SCALE;
     const sitDy = SIT * (382 - seatU - 282);
-    const kS = 1 - 0.45 * SIT;
+    // kaki saat duduk: kursi RENDAH (tinggi kursi < panjang kaki) -> betis turun sampai telapak menapak lantai;
+    // kursi TINGGI (bale) -> kaki menggantung (pendek). Dulu selalu pendek -> orang dewasa di kursi plastik tampak jongkok.
+    const needLeg = 100 - sitDy / Math.max(0.01, SIT || 1), kSit = needLeg <= 100 ? Math.max(0.55, needLeg / 100) : 0.55;
+    const kS = 1 - (1 - kSit) * SIT;
     const leg = (side, lift) => {
       const l = side === "l";
       const k = (1 - Math.max(0, lift) / 95) * kS;
