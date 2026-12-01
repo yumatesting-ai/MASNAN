@@ -750,10 +750,7 @@ function createRig(design) {
     // duduk: badan naik/turun ke tinggi kursi, kaki memendek (paha mengarah ke kamera), telapak menggantung
     const SIT = p.sit, seatU = (p.seat * 270) / SCALE;
     const sitDy = SIT * (382 - seatU - 282);
-    // kaki saat duduk: kursi RENDAH (tinggi kursi < panjang kaki) -> betis turun sampai telapak menapak lantai;
-    // kursi TINGGI (bale) -> kaki menggantung (pendek). Dulu selalu pendek -> orang dewasa di kursi plastik tampak jongkok.
-    const needLeg = 100 - sitDy / Math.max(0.01, SIT || 1), kSit = needLeg <= 100 ? Math.max(0.55, needLeg / 100) : 0.55;
-    const kS = 1 - (1 - kSit) * SIT;
+    const kS = 1 - 0.45 * SIT;
     const leg = (side, lift) => {
       const l = side === "l";
       const k = (1 - Math.max(0, lift) / 95) * kS;
